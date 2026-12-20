@@ -1,0 +1,616 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+
+  --bg: #f6f3ea;
+  --surface: #efe6d2;
+  --text: #121a16;
+  --text-muted: rgba(18, 26, 22, 0.66);
+  --line: rgba(18, 26, 22, 0.14);
+  --primary: #0a5c36;
+  --on-primary: #f6f3ea;
+  --primary-text: #0a5c36;
+  --gold: #c9a227;
+  --gold-text: #7a5c0f;
+  --success-surface: rgba(10, 92, 54, 0.1);
+  --bezel: #121a16;
+
+  --band: #06281c;
+  --band-raised: #0d3a2a;
+
+  --card-shadow: 0 1px 2px rgba(18, 26, 22, 0.04), 0 8px 24px rgba(18, 26, 22, 0.06);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #06281c;
+  --surface: #0d3a2a;
+  --text: #f6f3ea;
+  --text-muted: rgba(246, 243, 234, 0.68);
+  --line: rgba(246, 243, 234, 0.16);
+  --primary: #0a5c36;
+  --on-primary: #f6f3ea;
+  --primary-text: #7fd3a6;
+  --gold: #c9a227;
+  --gold-text: #c9a227;
+  --success-surface: rgba(127, 211, 166, 0.14);
+  --bezel: #121a16;
+
+  --band: #0d3a2a;
+  --band-raised: #06281c;
+
+  --card-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #06281c;
+    --surface: #0d3a2a;
+    --text: #f6f3ea;
+    --text-muted: rgba(246, 243, 234, 0.68);
+    --line: rgba(246, 243, 234, 0.16);
+    --primary: #0a5c36;
+    --on-primary: #f6f3ea;
+    --primary-text: #7fd3a6;
+    --gold: #c9a227;
+    --gold-text: #c9a227;
+    --success-surface: rgba(127, 211, 166, 0.14);
+    --bezel: #121a16;
+
+    --band: #0d3a2a;
+    --band-raised: #06281c;
+
+    --card-shadow: none;
+  }
+}
+
+@theme inline {
+  --color-*: initial;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-text: var(--primary-text);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-success-surface: var(--success-surface);
+  --color-bezel: var(--bezel);
+  --color-band: var(--band);
+  --color-band-raised: var(--band-raised);
+
+  --color-paper: #f6f3ea;
+  --color-khaki: #efe6d2;
+  --color-ink: #121a16;
+  --color-night: #06281c;
+  --color-mint: #7fd3a6;
+  --color-paper-muted: rgba(246, 243, 234, 0.68);
+  --color-paper-line: rgba(246, 243, 234, 0.16);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-sora);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.375rem;
+  --text-heading: 1.0625rem;
+  --text-heading--line-height: 1.5rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.75rem;
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.25rem;
+  --text-hero: 2.5rem;
+  --text-hero--line-height: 3rem;
+
+  --radius-input: 12px;
+  --radius-card: 16px;
+
+  --shadow-card: var(--card-shadow);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--gold);
+  color: #121a16;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.8s var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@utility animate-lift {
+  animation: lift 0.9s var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@utility animate-stamp {
+  animation: stamp 0.55s var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@utility animate-reveal {
+  animation: reveal 0.35s var(--ease-out-soft) both;
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Manifesto clock scroll-driven section (ported 1-to-1 from nims) */
+.manifesto-run {
+  position: relative;
+  background: var(--band);
+  color: #f6f3ea;
+  view-timeline-name: --manifesto;
+  view-timeline-axis: block;
+}
+.manifesto-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.manifesto {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18vh max(8vw, 72px) 14vh;
+  overflow: hidden;
+}
+.manifesto-rail {
+  position: absolute;
+  top: 96px;
+  left: max(6vw, 24px);
+  right: max(6vw, 24px);
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(246, 243, 234, 0.68);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+}
+.manifesto-progress {
+  position: absolute;
+  top: 24%;
+  bottom: 14%;
+  left: max(3vw, 12px);
+  width: 2px;
+  overflow: hidden;
+  background: rgba(246, 243, 234, 0.18);
+}
+.manifesto-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: top;
+}
+.manifesto-index {
+  color: var(--gold);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+}
+.manifesto-note {
+  position: absolute;
+  right: max(6vw, 24px);
+  bottom: 34px;
+  z-index: 1;
+  color: rgba(246, 243, 234, 0.62);
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+.manifesto-note span {
+  color: var(--gold);
+  margin-left: 8px;
+}
+.manifesto-chapter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18vh max(8vw, 72px) 14vh;
+}
+.manifesto-chapter:not(:first-of-type) {
+  opacity: 0;
+  visibility: hidden;
+}
+.manifesto-chapter > * {
+  position: relative;
+  z-index: 1;
+}
+.manifesto h2 {
+  margin: 18px 0 16px;
+  max-width: 11ch;
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(42px, 6.4vw, 88px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+.manifesto p:not(.manifesto-index):not(.manifesto-note) {
+  max-width: 34rem;
+  margin: 0;
+  color: rgba(246, 243, 234, 0.74);
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.65;
+}
+.manifesto-clock {
+  position: absolute;
+  z-index: 0;
+  right: max(24px, 6vw);
+  top: 50%;
+  width: min(64vh, 470px);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.manifesto-clock-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 98%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid rgba(246, 243, 234, 0.2);
+  border-radius: 50%;
+}
+.manifesto-clock svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.manifesto-clock-face {
+  fill: #f6f3ea;
+  filter: drop-shadow(0 20px 36px rgb(0 0 0 / 38%));
+}
+.manifesto-clock-tick {
+  stroke: rgba(18, 26, 22, 0.28);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.manifesto-clock-tick.is-hour {
+  stroke: #121a16;
+  stroke-width: 1.5;
+}
+.manifesto-clock-tick.is-quarter {
+  stroke: #121a16;
+  stroke-width: 1.8;
+}
+.manifesto-clock text {
+  fill: rgba(18, 26, 22, 0.62);
+  font-family: var(--font-sora), var(--font-jakarta), sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.manifesto-clock text.is-quarter {
+  fill: #121a16;
+  font-size: 15px;
+  font-weight: 700;
+}
+.manifesto-clock text.is-noon {
+  fill: #9a7611;
+  font-size: 15px;
+  font-weight: 700;
+}
+.manifesto-clock-brand {
+  fill: rgba(18, 26, 22, 0.52) !important;
+  font-family: var(--font-jakarta), sans-serif !important;
+  font-size: 6px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.45em;
+}
+.manifesto-clock-hour,
+.manifesto-clock-minute {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+}
+.manifesto-clock-hour line {
+  stroke: #121a16;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.manifesto-clock-minute line {
+  stroke: #121a16;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+.manifesto-clock-pin {
+  fill: #9a7611;
+}
+
+@supports (animation-timeline: view()) {
+  .manifesto-chapter,
+  .manifesto-progress i,
+  .manifesto-clock-hour,
+  .manifesto-clock-minute {
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --manifesto;
+    animation-range: entry 100% exit 0%;
+  }
+  .manifesto-clock-minute {
+    animation-name: clock-minute;
+  }
+  .manifesto-clock-hour {
+    animation-name: clock-hour;
+  }
+  .manifesto-chapter:nth-of-type(1) {
+    animation-name: manifesto-0;
+  }
+  .manifesto-chapter:nth-of-type(2) {
+    animation-name: manifesto-1;
+  }
+  .manifesto-chapter:nth-of-type(3) {
+    animation-name: manifesto-2;
+  }
+  .manifesto-chapter:nth-of-type(4) {
+    animation-name: manifesto-3;
+  }
+  .manifesto-progress i {
+    animation-name: manifesto-meter;
+    transform-origin: top;
+  }
+}
+
+@keyframes manifesto-0 {
+  0%,
+  24% {
+    opacity: 1;
+    visibility: visible;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes manifesto-1 {
+  0%,
+  24% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  25%,
+  49% {
+    opacity: 1;
+    visibility: visible;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes manifesto-2 {
+  0%,
+  49% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  50%,
+  74% {
+    opacity: 1;
+    visibility: visible;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes manifesto-3 {
+  0%,
+  74% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  75%,
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@keyframes manifesto-meter {
+  from {
+    transform: scaleY(0.08);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes clock-minute {
+  0%,
+  21.5% {
+    transform: rotate(0deg);
+  }
+  28.5%,
+  46.5% {
+    transform: rotate(90deg);
+  }
+  53.5%,
+  71.5% {
+    transform: rotate(180deg);
+  }
+  78.5%,
+  93% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes clock-hour {
+  0%,
+  21.5% {
+    transform: rotate(330deg);
+  }
+  28.5%,
+  46.5% {
+    transform: rotate(337.5deg);
+  }
+  53.5%,
+  71.5% {
+    transform: rotate(345deg);
+  }
+  78.5%,
+  93% {
+    transform: rotate(352.5deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .manifesto-clock {
+    display: none;
+  }
+  .manifesto h2 {
+    max-width: 12ch;
+  }
+  .manifesto-note {
+    left: 28px;
+    right: auto;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-run {
+    height: auto !important;
+  }
+  .manifesto-sticky {
+    position: relative;
+    height: auto;
+  }
+  .manifesto-chapter {
+    position: relative !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+    min-height: 70vh;
+  }
+  .manifesto-progress i,
+  .manifesto-clock-hour,
+  .manifesto-clock-minute {
+    animation: none !important;
+  }
+  .manifesto-clock-minute {
+    transform: rotate(0deg) !important;
+  }
+  .manifesto-clock-hour {
+    transform: rotate(330deg) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
