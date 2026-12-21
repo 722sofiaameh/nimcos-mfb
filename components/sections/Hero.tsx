@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
-import { StoreButtons } from "@/components/ui/StoreButtons";
+import { LaunchCountdown } from "@/components/ui/LaunchCountdown";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { ScreenImage } from "@/components/ui/ScreenImage";
 import { ClearedStamp } from "@/components/ui/ClearedStamp";
@@ -12,7 +12,7 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-40 lg:pb-28">
+    <section className="relative overflow-hidden pt-32 pb-16 sm:pt-36 lg:pt-44 lg:pb-28">
       <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div>
           <p
@@ -36,10 +36,7 @@ export function Hero() {
             matters, all in one app you can trust.
           </p>
           <div className="animate-rise mt-9" style={delay(220)}>
-            <StoreButtons />
-            {siteConfig.comingSoon && (
-              <p className="mt-4 text-label text-muted">Launching soon on Android and iPhone.</p>
-            )}
+            <LaunchCountdown variant="hero" />
           </div>
         </div>
 

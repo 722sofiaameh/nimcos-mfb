@@ -1,3 +1,8 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { m, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+
 const CENTER = 100;
 const FACE_RADIUS = 86;
 
@@ -42,8 +47,43 @@ const formatStep = (index: number) => String(index + 1).padStart(2, "0");
 const LAST = formatStep(CHAPTERS.length - 1);
 
 export function TrustClock() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  // Quarter-hour sweeps matching nims: 11:00 -> 11:15 -> 11:30 -> 11:45 -> 12:00
+  const minuteRotate = useTransform(
+    smooth,
+    [0, 0.215, 0.285, 0.465, 0.535, 0.715, 0.785, 0.93, 1],
+    [0, 0, 90, 90, 180, 180, 270, 270, 360],
+  );
+  const hourRotate = useTransform(
+    smooth,
+    [0, 0.215, 0.285, 0.465, 0.535, 0.715, 0.785, 0.93, 1],
+    [330, 330, 337.5, 337.5, 345, 345, 352.5, 352.5, 360],
+  );
+  const meterScaleY = useTransform(smooth, [0, 1], [0.08, 1]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const idx = Math.min(CHAPTERS.length - 1, Math.floor(latest * CHAPTERS.length));
+    if (idx !== activeIndex) setActiveIndex(idx);
+  });
+
+  const active = CHAPTERS[activeIndex];
+
   return (
     <section
+      ref={sectionRef}
       className="manifesto-run"
       id="security-manifesto"
       aria-labelledby="security-manifesto-title"
@@ -55,7 +95,7 @@ export function TrustClock() {
             <span>SECURITY</span>
           </div>
           <div className="manifesto-progress" aria-hidden="true">
-            <i />
+            <m.i style={{ scaleY: meterScaleY }} />
           </div>
 
           <div className="manifesto-clock" aria-hidden="true">
@@ -90,26 +130,34 @@ export function TrustClock() {
               <text className="manifesto-clock-brand" x={CENTER} y={134}>
                 NIMCOS
               </text>
-              <g className="manifesto-clock-hour">
-                <line x1={CENTER} y1={CENTER + 10} x2={CENTER} y2={58} />
-              </g>
-              <g className="manifesto-clock-minute">
-                <line x1={CENTER} y1={CENTER + 14} x2={CENTER} y2={30} />
+              <g transform="translate(100 100)">
+                <m.g className="manifesto-clock-hour" style={{ rotate: hourRotate }}>
+                  <circle cx={0} cy={0} r={72} fill="transparent" />
+                  <line x1={0} y1={10} x2={0} y2={-42} />
+                </m.g>
+                <m.g className="manifesto-clock-minute" style={{ rotate: minuteRotate }}>
+                  <circle cx={0} cy={0} r={72} fill="transparent" />
+                  <line x1={0} y1={14} x2={0} y2={-70} />
+                </m.g>
               </g>
               <circle className="manifesto-clock-pin" cx={CENTER} cy={CENTER} r="6.5" />
               <circle cx={CENTER} cy={CENTER} r="2.2" fill="#121a16" />
             </svg>
           </div>
 
-          {CHAPTERS.map((chapter, index) => (
-            <article className="manifesto-chapter" key={chapter.title}>
-              <p className="manifesto-index">
-                {formatStep(index)} / {LAST}
-              </p>
-              <h2 id={index === 0 ? "security-manifesto-title" : undefined}>{chapter.title}</h2>
-              <p>{chapter.body}</p>
-            </article>
-          ))}
+          <m.article
+            key={active.title}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="manifesto-chapter"
+          >
+            <p className="manifesto-index">
+              {formatStep(activeIndex)} / {LAST}
+            </p>
+            <h2 id="security-manifesto-title">{active.title}</h2>
+            <p>{active.body}</p>
+          </m.article>
 
           <p className="manifesto-note">
             KEEP SCROLLING <span>↓</span>

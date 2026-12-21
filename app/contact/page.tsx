@@ -67,7 +67,7 @@ export default function ContactPage() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.1} className="flex justify-center lg:justify-end">
+          <Reveal delay={0.1} className="flex items-start justify-center lg:justify-end">
             <PhoneFrame className="w-[min(68vw,280px)]">
               <ScreenImage screen="chat" sizes="(min-width: 1024px) 280px, 68vw" />
             </PhoneFrame>

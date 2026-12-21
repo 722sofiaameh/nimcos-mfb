@@ -12,6 +12,7 @@ import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { StoreButtons } from "@/components/ui/StoreButtons";
+import { LaunchCountdown } from "@/components/ui/LaunchCountdown";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -56,55 +57,58 @@ export function Navbar() {
         animate={{ y: hidden && !menuOpen ? "-100%" : "0%" }}
         transition={{ duration: 0.35, ease }}
       >
-        <div
-          aria-hidden
-          className={cn(
-            "absolute inset-0 border-b border-line bg-bg/90 backdrop-blur-md transition-opacity duration-300",
-            scrolled || menuOpen ? "opacity-100" : "opacity-0",
-          )}
-        />
-        <Container className="relative flex h-16 items-center justify-between gap-6 lg:h-20">
-          <Link href="/" className="rounded-[10px]">
-            <Logo />
-          </Link>
+        <LaunchCountdown variant="bar" />
+        <div className="relative">
+          <div
+            aria-hidden
+            className={cn(
+              "absolute inset-0 border-b border-line bg-bg/90 backdrop-blur-md transition-opacity duration-300",
+              scrolled || menuOpen ? "opacity-100" : "opacity-0",
+            )}
+          />
+          <Container className="relative flex h-16 items-center justify-between gap-6 lg:h-20">
+            <Link href="/" className="rounded-[10px]">
+              <Logo />
+            </Link>
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-8">
-              {siteConfig.nav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className="group relative py-2 text-label font-semibold text-muted transition-opacity hover:text-text aria-[current=page]:text-text"
-                  >
-                    {item.label}
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gold transition-transform duration-300 ease-out-soft group-hover:scale-x-100 group-aria-[current=page]:scale-x-100"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+            <nav aria-label="Main" className="hidden lg:block">
+              <ul className="flex items-center gap-8">
+                {siteConfig.nav.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className="group relative py-2 text-label font-semibold text-muted transition-opacity hover:text-text aria-[current=page]:text-text"
+                    >
+                      {item.label}
+                      <span
+                        aria-hidden
+                        className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gold transition-transform duration-300 ease-out-soft group-hover:scale-x-100 group-aria-[current=page]:scale-x-100"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <ButtonLink href="/#download" className="h-10 px-5 text-label max-sm:hidden">
-              Get the app
-            </ButtonLink>
-            <button
-              type="button"
-              className="grid size-10 place-items-center rounded-full bg-surface text-text lg:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              {menuOpen ? <X className="size-5" strokeWidth={1.75} /> : <Menu className="size-5" strokeWidth={1.75} />}
-            </button>
-          </div>
-        </Container>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <ButtonLink href="/#download" className="h-10 px-5 text-label max-sm:hidden">
+                Get the app
+              </ButtonLink>
+              <button
+                type="button"
+                className="grid size-10 place-items-center rounded-full bg-surface text-text lg:hidden"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {menuOpen ? <X className="size-5" strokeWidth={1.75} /> : <Menu className="size-5" strokeWidth={1.75} />}
+              </button>
+            </div>
+          </Container>
+        </div>
       </m.header>
 
       <AnimatePresence>

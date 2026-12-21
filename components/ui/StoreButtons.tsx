@@ -24,11 +24,24 @@ const storeDetails = {
   appStore: { Icon: AppleIcon, liveKicker: "Download on the" },
 } satisfies Record<StoreId, { Icon: () => React.JSX.Element; liveKicker: string }>;
 
-function StoreButton({ id, tone }: { id: StoreId; tone: Tone }) {
+function StoreButton({
+  id,
+  tone,
+  forceLive,
+  hrefOverride,
+}: {
+  id: StoreId;
+  tone: Tone;
+  forceLive?: boolean;
+  hrefOverride?: string;
+}) {
   const store = siteConfig.stores[id];
   const { Icon, liveKicker } = storeDetails[id];
-  const isLive = !siteConfig.comingSoon && store.href !== "";
+  const href = (hrefOverride ?? store.href).trim();
+  const isLive = (forceLive || !siteConfig.comingSoon) && href !== "";
   const kicker = isLive ? liveKicker : "Coming soon to";
+
+  if (forceLive && !href) return null;
 
   const className = cn(
     "group relative isolate inline-flex h-14 min-w-[10.5rem] items-center gap-3 overflow-hidden rounded-input px-4",
@@ -52,7 +65,7 @@ function StoreButton({ id, tone }: { id: StoreId; tone: Tone }) {
   }
 
   return (
-    <a href={store.href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {content}
       <span className="sr-only">(opens in a new tab)</span>
     </a>
@@ -62,13 +75,22 @@ function StoreButton({ id, tone }: { id: StoreId; tone: Tone }) {
 type StoreButtonsProps = {
   tone?: Tone;
   className?: string;
+  forceLive?: boolean;
+  playStoreUrl?: string;
+  appStoreUrl?: string;
 };
 
-export function StoreButtons({ tone = "dark", className }: StoreButtonsProps) {
+export function StoreButtons({
+  tone = "dark",
+  className,
+  forceLive,
+  playStoreUrl,
+  appStoreUrl,
+}: StoreButtonsProps) {
   return (
     <div className={cn("flex flex-wrap gap-3", className)}>
-      <StoreButton id="playStore" tone={tone} />
-      <StoreButton id="appStore" tone={tone} />
+      <StoreButton id="playStore" tone={tone} forceLive={forceLive} hrefOverride={playStoreUrl} />
+      <StoreButton id="appStore" tone={tone} forceLive={forceLive} hrefOverride={appStoreUrl} />
     </div>
   );
 }
