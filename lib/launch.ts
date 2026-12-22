@@ -1,61 +1,37 @@
-import { siteConfig } from "@/config/site";
-
-export const FALLBACK_LAUNCH_TEXT = "Launching February 2027";
-export const LAUNCHING_TODAY_TEXT = "Launching today";
+import { site } from "@/lib/site";
 
 export type LaunchConfig = {
-  /** Parsed epoch milliseconds of NEXT_PUBLIC_LAUNCH_AT, or null if unset/invalid. */
+  /** Parsed epoch milliseconds of site.launchAt, or null if unset/invalid. */
   launchAtMs: number | null;
-  /** Human-readable date in Africa/Lagos, e.g. "16 February 2027", or null if unset/invalid. */
-  launchDateLabel: string | null;
-  /** Real Google Play URL from env or siteConfig. */
-  playStoreUrl: string;
-  /** Real App Store URL from env or siteConfig. */
-  appStoreUrl: string;
-  /** True when at least one real store URL is configured. */
-  hasStoreUrls: boolean;
+  /** e.g. "4 January 2027" (Africa/Lagos), or null. */
+  dateLabel: string | null;
+  /** e.g. "Monday 4 January 2027" (Africa/Lagos), or null. */
+  longDateLabel: string | null;
 };
 
 const lagosDateFormatter = new Intl.DateTimeFormat("en-GB", {
+  weekday: "long",
   day: "numeric",
   month: "long",
   year: "numeric",
   timeZone: "Africa/Lagos",
 });
 
-export function parseLaunchAt(raw: string | undefined): {
-  launchAtMs: number | null;
-  launchDateLabel: string | null;
-} {
-  const trimmed = raw?.trim();
-  if (!trimmed) return { launchAtMs: null, launchDateLabel: null };
+// An explicit offset is required so the moment is unambiguous.
+const ISO_WITH_OFFSET = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
 
-  // Require an ISO-8601 date-time string with explicit timezone offset or Z so it is unambiguous.
-  const isoPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
-  if (!isoPattern.test(trimmed)) return { launchAtMs: null, launchDateLabel: null };
+export function parseLaunchAt(raw: string | null): LaunchConfig {
+  const trimmed = raw?.trim() ?? "";
+  const ms = ISO_WITH_OFFSET.test(trimmed) ? Date.parse(trimmed) : NaN;
+  if (Number.isNaN(ms)) return { launchAtMs: null, dateLabel: null, longDateLabel: null };
 
-  const ms = Date.parse(trimmed);
-  if (Number.isNaN(ms)) return { launchAtMs: null, launchDateLabel: null };
-
-  return {
-    launchAtMs: ms,
-    launchDateLabel: lagosDateFormatter.format(new Date(ms)),
-  };
+  // Built from parts because the punctuation of format() differs between Node and browsers.
+  const parts = Object.fromEntries(lagosDateFormatter.formatToParts(ms).map((part) => [part.type, part.value]));
+  const dateLabel = `${parts.day} ${parts.month} ${parts.year}`;
+  return { launchAtMs: ms, dateLabel, longDateLabel: `${parts.weekday} ${dateLabel}` };
 }
 
-export function getLaunchConfig(): LaunchConfig {
-  const { launchAtMs, launchDateLabel } = parseLaunchAt(process.env.NEXT_PUBLIC_LAUNCH_AT);
-  const playStoreUrl = (process.env.NEXT_PUBLIC_PLAY_STORE_URL || siteConfig.stores.playStore.href || "").trim();
-  const appStoreUrl = (process.env.NEXT_PUBLIC_APP_STORE_URL || siteConfig.stores.appStore.href || "").trim();
-
-  return {
-    launchAtMs,
-    launchDateLabel,
-    playStoreUrl,
-    appStoreUrl,
-    hasStoreUrls: playStoreUrl.length > 0 || appStoreUrl.length > 0,
-  };
-}
+export const launch = parseLaunchAt(site.launchAt);
 
 export type TimeParts = {
   days: number;

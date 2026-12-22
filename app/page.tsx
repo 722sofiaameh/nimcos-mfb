@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import { siteDescription } from "@/lib/metadata";
+import { site } from "@/lib/site";
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { FeatureShowcase } from "@/components/sections/FeatureShowcase";
@@ -12,8 +13,8 @@ import { DownloadCta } from "@/components/sections/DownloadCta";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: `${site.brandName} | ${site.tagline}`,
+    description: siteDescription,
     url: "/",
   },
 };

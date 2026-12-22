@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans, Sora } from "next/font/google";
-import { siteConfig } from "@/config/site";
+import { siteDescription } from "@/lib/metadata";
+import { site, telHref } from "@/lib/site";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -11,15 +12,15 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(site.website),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
+    default: `${site.brandName} | ${site.tagline}`,
+    template: `%s | ${site.brandName}`,
   },
-  description: siteConfig.description,
-  applicationName: siteConfig.name,
+  description: siteDescription,
+  applicationName: site.brandName,
   openGraph: {
-    siteName: siteConfig.name,
+    siteName: site.brandName,
     locale: "en_NG",
     type: "website",
   },
@@ -33,6 +34,21 @@ export const viewport: Viewport = {
   ],
 };
 
+const socialUrls = Object.values(site.socials).filter((url) => url !== null);
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.brandName,
+  legalName: site.legalName,
+  url: site.website,
+  logo: `${site.website}/logos/nimcos-mark.svg`,
+  address: { "@type": "PostalAddress", streetAddress: site.headOffice, addressCountry: "NG" },
+  email: site.email,
+  ...(site.phone && { telephone: telHref(site.phone).replace("tel:", "") }),
+  ...(socialUrls.length > 0 && { sameAs: socialUrls }),
+};
+
 const themeScript = `(function(){try{var t=localStorage.getItem("nimcos-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;return;}document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -44,6 +60,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body className="flex min-h-dvh flex-col">
         <a

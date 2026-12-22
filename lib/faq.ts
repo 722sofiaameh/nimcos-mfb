@@ -1,6 +1,10 @@
+import { launch } from "@/lib/launch";
+import { formatNaira, hasAppLinks, officeShort, savingsInterestText, site } from "@/lib/site";
+
 export type Faq = {
   question: string;
   answer: string;
+  link?: { href: string; label: string };
   featured?: boolean;
 };
 
@@ -9,14 +13,23 @@ export type FaqGroup = {
   items: Faq[];
 };
 
+const opening = launch.longDateLabel ? `We open on ${launch.longDateLabel}` : site.launchFallbackText;
+const startAnswer = hasAppLinks
+  ? `We're open. Get the app, or visit our office in ${officeShort}, Abuja.`
+  : `${opening} at our office in ${officeShort}, Abuja. The app follows soon after; leave your number or email on our home page and we'll tell you when it's ready.`;
+
 export const faqGroups: FaqGroup[] = [
   {
     title: "Getting started",
     items: [
       {
-        question: "When can I download the app?",
-        answer:
-          "Very soon. We are finishing the last checks before NIMCOS goes live on Google Play and the App Store. TODO: launch date.",
+        question: "When can I start?",
+        answer: startAnswer,
+        featured: true,
+      },
+      {
+        question: "Who can open an account?", // [CONFIRM]
+        answer: `Anyone ${site.minimumAge} or older living in Nigeria with a BVN or NIN and a phone number.`,
         featured: true,
       },
       {
@@ -43,7 +56,8 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What are account tiers?",
         answer:
-          "Every account has a tier that sets how much you can hold, send and receive. You start on a lower tier and move up by adding more details in the app. Tier 3 needs proof of address, a valid ID and your signature. TODO: requirements and limits for each tier.",
+          "Every account sits on one of three levels that set how much you can hold and send. The more we verify, the more you can do, and you can move up at any time.",
+        link: { href: "/personal#tiers", label: "See what each tier needs" },
         featured: true,
       },
       {
@@ -57,7 +71,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "Does my account pay interest?",
-        answer: "TODO: savings interest rate and how it is paid.",
+        answer: savingsInterestText,
       },
     ],
   },
@@ -66,9 +80,9 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         question: "Can I send money to other banks?",
-        answer:
-          "Yes. You can send to any NIMCOS account and to accounts at other Nigerian banks. We show you the name on the account before you confirm, so you know the money is going to the right person.",
-        featured: true,
+        answer: site.features.interbankTransfers
+          ? "Yes. Send to any bank in Nigeria and see the receiver's name before you confirm."
+          : "Not yet. You can send to any NIMCOS account instantly. Transfers to other Nigerian banks are coming soon.",
       },
       {
         question: "Which bills can I pay?",
@@ -77,13 +91,20 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         question: "How much does a transfer cost?",
-        answer: "TODO: transfer fees and stamp duty.",
-      },
-      {
-        question: "What happens if a transfer fails?",
         answer:
-          "If the other bank doesn't respond in time, the transfer fails and the money is returned to your account. You can see each step of a transfer in its details.",
+          "Transfers between NIMCOS accounts are free. For other banks, see our fees page. Government stamp duty of ₦50 applies to transfers of ₦10,000 or more.",
+        link: { href: "/fees", label: "Fees and charges" },
+        featured: true,
       },
+      ...(site.features.interbankTransfers
+        ? [
+            {
+              question: "What happens if a transfer fails?",
+              answer:
+                "If a transfer to another bank fails, the money comes back to your account automatically. You can follow every step in the transfer details.",
+            },
+          ]
+        : []),
     ],
   },
   {
@@ -91,8 +112,12 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         question: "What if I lose my phone?",
-        answer:
-          "Call us straight away so we can freeze your account. From another phone you can also sign out of every device. TODO: confirm the freeze line number.",
+        answer: `${site.freezeLinePhone ? `Call us on ${site.freezeLinePhone} or sign` : "Sign"} out of all devices from another phone. Your money stays safe while your account is frozen.`,
+        featured: true,
+      },
+      {
+        question: "Is my money insured?",
+        answer: `Yes. Deposits with ${site.brandName} are insured by the NDIC up to ${formatNaira(site.ndicCoverNaira)} per depositor.`,
         featured: true,
       },
       {
@@ -114,7 +139,15 @@ export const faqGroups: FaqGroup[] = [
         question: "How do I reach you?",
         answer:
           "Open Get help in the app to chat with us. You can also report a problem with any transaction from its details screen, and follow your complaint with the reference we give you.",
-        featured: true,
+      },
+      {
+        question: "Can I visit you?",
+        answer: `Yes. We're at ${site.headOffice}${site.officeHours ? `, ${site.officeHours}` : ""}.`,
+      },
+      {
+        question: "How do I make a complaint?",
+        answer: "Tell us in the app, by email, by phone or at our office, and we'll give you a reference to track it.",
+        link: { href: "/complaints", label: "How complaints work" },
       },
     ],
   },

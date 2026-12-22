@@ -3,17 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { ArrowRight, X } from "lucide-react";
-import {
-  FALLBACK_LAUNCH_TEXT,
-  LAUNCHING_TODAY_TEXT,
-  getLaunchConfig,
-  padTwo,
-  splitRemainingMs,
-  type TimeParts,
-} from "@/lib/launch";
+import { hasAppLinks, officeShort, site } from "@/lib/site";
+import { launch, padTwo, splitRemainingMs, type TimeParts } from "@/lib/launch";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { StoreButtons } from "@/components/ui/StoreButtons";
+import { StoreBadges } from "@/components/ui/StoreBadges";
 
 export type LaunchCountdownVariant = "bar" | "hero" | "section";
 
@@ -29,7 +23,11 @@ type LaunchCountdownProps = {
 const BAR_DISMISS_KEY = "nimcos-launch-bar-dismissed";
 const BAR_DISMISS_EVENT = "nimcos-launch-bar-change";
 
-const config = getLaunchConfig();
+const OPENS_ON_TEXT = `${site.brandName} opens on ${launch.longDateLabel}`;
+const OPENS_IN_TEXT = `${site.brandName} opens in`;
+const OPEN_TEXT = hasAppLinks
+  ? "We're open. Get the app"
+  : `We're open. Visit us at ${officeShort}. The app is coming soon.`;
 
 function subscribeReducedMotion(onChange: () => void): () => void {
   const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -211,9 +209,11 @@ function UnitTile({
 
 function BarCountdown({
   state,
+  reducedMotion,
   onDismiss,
 }: {
   state: CountdownState;
+  reducedMotion: boolean;
   onDismiss?: () => void;
 }) {
   const dismissed = useSyncExternalStore(
@@ -237,98 +237,55 @@ function BarCountdown({
     >
       <div className="mx-auto flex w-full max-w-[90.375rem] items-center justify-between gap-3 px-4 sm:px-10 lg:px-14">
         <div className="flex min-w-0 flex-1 items-center justify-center gap-x-3 overflow-hidden text-[0.8125rem] whitespace-nowrap">
-          {config.launchDateLabel && (
-            <span className="sr-only">App launches on {config.launchDateLabel}</span>
-          )}
-
           <span aria-hidden className="hidden size-1.5 shrink-0 rounded-full bg-gold sm:inline-block" />
 
           {state.phase === "unconfigured" && (
-            <>
-              <span className="truncate font-medium tracking-[0.01em] text-paper">
-                {FALLBACK_LAUNCH_TEXT}
-              </span>
-              <Link
-                href="/#download"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/40 bg-band-raised/80 px-2.5 py-0.5 text-[0.75rem] font-semibold text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
-              >
-                Get notified
-                <ArrowRight className="size-3" strokeWidth={2.25} aria-hidden />
-              </Link>
-            </>
+            <span className="truncate font-medium tracking-[0.01em] text-paper">{site.launchFallbackText}</span>
           )}
 
-          {(state.phase === "pending" || state.phase === "counting") && (
+          {state.phase === "pending" && <span className="truncate text-paper-muted">{OPENS_ON_TEXT}</span>}
+
+          {state.phase === "counting" && (
             <>
-              <span className="text-paper-muted">App launches in</span>
+              <span className="sr-only">{OPENS_ON_TEXT}</span>
+              <span aria-hidden className="text-paper-muted">
+                {OPENS_IN_TEXT}
+              </span>
               <span
-                aria-hidden="true"
+                aria-hidden
                 className="inline-flex items-center gap-1.5 font-mono text-[0.8125rem] font-semibold text-gold tabular-nums"
               >
-                {state.phase === "counting" ? (
+                <span>{state.parts.days}d</span>
+                <span className="opacity-40">:</span>
+                <span>{padTwo(state.parts.hours)}h</span>
+                <span className="opacity-40">:</span>
+                <span>{padTwo(state.parts.minutes)}m</span>
+                {!reducedMotion && (
                   <>
-                    <span>{state.parts.days}d</span>
-                    <span className="opacity-40">:</span>
-                    <span>{padTwo(state.parts.hours)}h</span>
-                    <span className="opacity-40">:</span>
-                    <span>{padTwo(state.parts.minutes)}m</span>
                     <span className="hidden opacity-40 sm:inline">:</span>
                     <span className="hidden sm:inline">{padTwo(state.parts.seconds)}s</span>
                   </>
-                ) : (
-                  <>
-                    <span>--d</span>
-                    <span className="opacity-40">:</span>
-                    <span>--h</span>
-                    <span className="opacity-40">:</span>
-                    <span>--m</span>
-                    <span className="hidden opacity-40 sm:inline">:</span>
-                    <span className="hidden sm:inline">--s</span>
-                  </>
                 )}
               </span>
-              <Link
-                href="/#download"
-                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/40 bg-band-raised/80 px-2.5 py-0.5 text-[0.75rem] font-semibold text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink"
-              >
-                Get notified
-                <ArrowRight className="size-3" strokeWidth={2.25} aria-hidden />
-              </Link>
             </>
           )}
 
-          {state.phase === "launched" && (
-            <>
-              {config.hasStoreUrls ? (
-                <div className="flex items-center gap-2.5">
-                  <span className="font-semibold text-gold">Now available</span>
-                  {config.playStoreUrl && (
-                    <a
-                      href={config.playStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-gold/50 bg-band-raised px-2.5 py-0.5 text-[0.75rem] font-semibold text-paper transition-colors hover:border-gold hover:text-gold"
-                    >
-                      Google Play
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
-                  {config.appStoreUrl && (
-                    <a
-                      href={config.appStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-gold/50 bg-band-raised px-2.5 py-0.5 text-[0.75rem] font-semibold text-paper transition-colors hover:border-gold hover:text-gold"
-                    >
-                      App Store
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  )}
-                </div>
-              ) : (
-                <span className="font-semibold text-gold">{LAUNCHING_TODAY_TEXT}</span>
-              )}
-            </>
+          {state.phase === "launched" ? (
+            hasAppLinks ? (
+              <Link href="/#download" className="truncate font-semibold text-gold hover:underline">
+                {OPEN_TEXT}
+              </Link>
+            ) : (
+              <span className="truncate font-semibold text-gold">{OPEN_TEXT}</span>
+            )
+          ) : (
+            <Link
+              href="/#download"
+              className="hidden shrink-0 items-center gap-1 rounded-full border border-gold/40 bg-band-raised/80 px-2.5 py-0.5 text-[0.75rem] font-semibold text-gold transition-colors hover:border-gold hover:bg-gold hover:text-ink min-[26rem]:inline-flex"
+            >
+              Get notified
+              <ArrowRight className="size-3" strokeWidth={2.25} aria-hidden />
+            </Link>
           )}
         </div>
 
@@ -345,109 +302,62 @@ function BarCountdown({
   );
 }
 
-export function LaunchCountdown({
-  variant,
-  surface = "auto",
-  className,
-  onDismiss,
-}: LaunchCountdownProps) {
-  const { state, reducedMotion } = useLaunchCountdown(config.launchAtMs);
+/** Hero eyebrow: "Opening 4 January 2027" until launch, then "Now open". */
+export function LaunchEyebrow() {
+  const { state } = useLaunchCountdown(launch.launchAtMs);
+  if (state.phase === "launched") return "Now open";
+  return launch.dateLabel ? `Opening ${launch.dateLabel}` : site.launchFallbackText;
+}
+
+export function LaunchCountdown({ variant, surface = "auto", className, onDismiss }: LaunchCountdownProps) {
+  const { state, reducedMotion } = useLaunchCountdown(launch.launchAtMs);
 
   if (variant === "bar") {
-    return <BarCountdown state={state} onDismiss={onDismiss} />;
+    return <BarCountdown state={state} reducedMotion={reducedMotion} onDismiss={onDismiss} />;
   }
 
   const effectiveSurface = variant === "section" ? "dark" : surface;
+  const labelClass = cn(
+    "flex items-center gap-2.5 text-label font-semibold",
+    effectiveSurface === "dark" ? "text-gold" : "text-gold-text dark:text-gold",
+  );
+  const dot = <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-gold" />;
+  const notifyButton = variant === "hero" && !hasAppLinks && (
+    <ButtonLink href="#download">Notify me at launch</ButtonLink>
+  );
 
-  if (state.phase === "unconfigured") {
-    if (variant === "hero") {
-      return (
-        <div className={cn("flex flex-wrap items-center gap-4", className)}>
-          <ButtonLink href="#download">Notify me at launch</ButtonLink>
-          <span className="inline-flex items-center gap-2 font-mono text-caption font-medium tracking-[0.12em] text-gold-text uppercase dark:text-gold">
-            <span aria-hidden className="h-px w-4 bg-gold/60" />
-            {FALLBACK_LAUNCH_TEXT}
-          </span>
-        </div>
-      );
-    }
-
+  if (state.phase === "unconfigured" || state.phase === "launched") {
     return (
-      <div className={cn(className)}>
-        <p className="inline-flex items-center gap-2.5 font-mono text-caption font-medium tracking-[0.14em] text-gold uppercase">
-          <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-          {FALLBACK_LAUNCH_TEXT}
+      <div className={cn("space-y-5", className)}>
+        <p className={labelClass}>
+          {dot}
+          {state.phase === "launched" ? OPEN_TEXT : site.launchFallbackText}
         </p>
-      </div>
-    );
-  }
-
-  if (state.phase === "launched") {
-    if (config.hasStoreUrls) {
-      return (
-        <div className={cn(className)}>
-          <p
-            className={cn(
-              "mb-3 font-mono text-caption font-semibold tracking-[0.14em] uppercase",
-              effectiveSurface === "dark" ? "text-gold" : "text-gold-text dark:text-gold",
-            )}
-          >
-            Now available
-          </p>
-          <StoreButtons
-            tone={effectiveSurface === "dark" ? "light" : "dark"}
-            forceLive
-            playStoreUrl={config.playStoreUrl}
-            appStoreUrl={config.appStoreUrl}
-          />
-        </div>
-      );
-    }
-
-    return (
-      <div className={cn("flex flex-wrap items-center gap-4", className)}>
-        {variant === "hero" && <ButtonLink href="#download">Notify me at launch</ButtonLink>}
-        <span
-          className={cn(
-            "inline-flex items-center gap-2 font-mono text-caption font-semibold tracking-[0.14em] uppercase",
-            effectiveSurface === "dark" ? "text-gold" : "text-gold-text dark:text-gold",
-          )}
-        >
-          <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-          {LAUNCHING_TODAY_TEXT}
-        </span>
+        {/* The download section shows its own badges. */}
+        {variant === "hero" && <StoreBadges />}
+        {notifyButton}
       </div>
     );
   }
 
   const parts = state.phase === "counting" ? state.parts : null;
   const units = [
-    { label: "Days", value: parts ? String(parts.days).padStart(2, "0") : "--" },
+    { label: "Days", value: parts ? padTwo(parts.days) : "--" },
     { label: "Hours", value: parts ? padTwo(parts.hours) : "--" },
     { label: "Minutes", value: parts ? padTwo(parts.minutes) : "--" },
-    { label: "Seconds", value: parts ? padTwo(parts.seconds) : "--" },
+    // Updates once a minute under reduced motion, so seconds would be wrong.
+    ...(reducedMotion ? [] : [{ label: "Seconds", value: parts ? padTwo(parts.seconds) : "--" }]),
   ];
 
   return (
     <div className={cn("space-y-6", className)}>
-      {config.launchDateLabel && (
-        <p className="sr-only">App launches on {config.launchDateLabel}</p>
-      )}
-
       <div>
-        {config.launchDateLabel && (
-          <p
-            aria-hidden="true"
-            className={cn(
-              "mb-3 flex items-center gap-2 font-mono text-micro font-medium tracking-[0.16em] uppercase",
-              effectiveSurface === "dark" ? "text-paper-muted" : "text-muted",
-            )}
-          >
-            <span className="inline-block size-1.5 rounded-full bg-gold" />
-            Launching {config.launchDateLabel} · WAT
-          </p>
-        )}
-        <div aria-hidden="true" className="grid max-w-[26rem] grid-cols-4 gap-2.5 sm:gap-3">
+        <p className="sr-only">{OPENS_ON_TEXT}</p>
+        <p aria-hidden className={cn("mb-3", labelClass)}>
+          {dot}
+          {parts ? OPENS_IN_TEXT : OPENS_ON_TEXT}
+        </p>
+        <div aria-hidden className="grid max-w-[26rem] grid-cols-4 gap-2.5 sm:gap-3">
           {units.map((unit) => (
             <UnitTile
               key={unit.label}
@@ -459,12 +369,8 @@ export function LaunchCountdown({
           ))}
         </div>
       </div>
-
-      {variant === "hero" && (
-        <div>
-          <ButtonLink href="#download">Notify me at launch</ButtonLink>
-        </div>
-      )}
+      {variant === "hero" && <StoreBadges />}
+      {notifyButton}
     </div>
   );
 }

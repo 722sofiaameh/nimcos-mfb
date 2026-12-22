@@ -1,18 +1,19 @@
+import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 
 export type LegalSection = {
   heading: string;
-  body: string;
+  body: ReactNode;
 };
 
 type LegalDocumentProps = {
   title: string;
-  intro: string;
   lastUpdated: string;
   sections: LegalSection[];
+  numbered?: boolean;
 };
 
-export function LegalDocument({ title, intro, lastUpdated, sections }: LegalDocumentProps) {
+export function LegalDocument({ title, lastUpdated, sections, numbered = true }: LegalDocumentProps) {
   return (
     <article className="pt-32 pb-20 lg:pt-40 lg:pb-28">
       <Container className="grid gap-12 lg:grid-cols-[15rem_1fr] lg:gap-20">
@@ -22,7 +23,6 @@ export function LegalDocument({ title, intro, lastUpdated, sections }: LegalDocu
             {title}
           </h1>
           <p className="mt-4 text-label text-muted">Last updated: {lastUpdated}</p>
-          <p className="mt-6 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted">{intro}</p>
         </header>
 
         <nav aria-label="On this page" className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
@@ -44,9 +44,12 @@ export function LegalDocument({ title, intro, lastUpdated, sections }: LegalDocu
           {sections.map((section, index) => (
             <section key={section.heading} id={`section-${index + 1}`} className="scroll-mt-28">
               <h2 className="font-display text-title font-bold tracking-[-0.02em] text-text">
-                {index + 1}. {section.heading}
+                {numbered && `${index + 1}. `}
+                {section.heading}
               </h2>
-              <p className="mt-3 text-body leading-[1.7] text-muted">{section.body}</p>
+              <div className="mt-3 space-y-4 text-body leading-[1.7] text-muted [&_a]:font-semibold [&_a]:text-primary-text [&_a]:underline [&_a]:decoration-gold/60 [&_a]:underline-offset-2 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+                {section.body}
+              </div>
             </section>
           ))}
         </div>

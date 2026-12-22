@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
+import { savingsInterestText, site } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { AccountTiers } from "@/components/sections/AccountTiers";
 import { ProductFeature } from "@/components/sections/ProductFeature";
@@ -12,6 +13,9 @@ export const metadata = createMetadata({
     "A NIMCOS savings account you open on your phone. Send money, pay bills, save towards goals and keep track of every naira.",
   path: "/personal",
 });
+
+const { interbankTransfers, bills, savingsGoals } = site.features;
+const eyebrow = (label: string, live: boolean) => (live ? label : `${label} · Coming soon`);
 
 export default function PersonalPage() {
   return (
@@ -31,19 +35,27 @@ export default function PersonalPage() {
 
       <ProductFeature
         eyebrow="Transfers"
-        title="Send money to anyone, at any Nigerian bank."
-        body="Pay another NIMCOS account or someone at a different bank. We check the account number and show you the name before you confirm."
+        title={interbankTransfers ? "Send money to anyone, at any Nigerian bank." : "Send money to any NIMCOS account."}
+        body={
+          interbankTransfers
+            ? "Send to any bank in Nigeria and see the receiver's name before you confirm."
+            : "Send to any NIMCOS account instantly. Transfers to other Nigerian banks are coming soon."
+        }
         points={[
           "Save beneficiaries and pay them again in two taps",
           "Follow each transfer from sent to received",
-          "If a transfer fails, the money comes back to you",
+          ...(interbankTransfers
+            ? [
+                "If a transfer to another bank fails, the money comes back to your account automatically. You can follow every step in the transfer details.",
+              ]
+            : []),
         ]}
-        screen="send"
+        screen={interbankTransfers ? "send" : "recipient"}
       />
 
       <ProductFeature
         reverse
-        eyebrow="Bills and airtime"
+        eyebrow={eyebrow("Bills and airtime", bills)}
         title="Recharge, top up and pay for light from one place."
         body="Airtime and data for MTN, Airtel, Glo and 9mobile. Prepaid and postpaid electricity. TV subscriptions. Pick a provider, confirm with your PIN, done."
         points={[
@@ -55,13 +67,13 @@ export default function PersonalPage() {
       />
 
       <ProductFeature
-        eyebrow="Savings goals"
+        eyebrow={eyebrow("Savings goals", savingsGoals)}
         title="Give every naira a job."
         body="Create a goal for school fees, rent or anything else, with a target and a date. Turn on auto-save and we'll move the money for you."
         points={[
           "Auto-save daily, weekly or monthly",
           "Add money or withdraw from a goal at any time",
-          "TODO: savings interest rate",
+          savingsInterestText,
         ]}
         screen="save"
       />

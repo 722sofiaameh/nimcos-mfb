@@ -1,4 +1,4 @@
-import { siteConfig } from "@/config/site";
+import { site, telHref } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -35,7 +35,18 @@ export function SafetyTips() {
           <div className="mt-8 rounded-card border border-line bg-bg p-6">
             <p className="font-display text-heading font-semibold text-text">Think someone has your details?</p>
             <p className="mt-2 text-body text-muted">
-              Call us on {siteConfig.contact.phone} straight away so we can freeze your account.
+              {site.freezeLinePhone ? (
+                <>
+                  Call us on{" "}
+                  <a href={telHref(site.freezeLinePhone)} className="font-semibold whitespace-nowrap text-primary-text">
+                    {site.freezeLinePhone}
+                  </a>{" "}
+                  or freeze your account in the app under Profile, then Security.
+                </>
+              ) : (
+                "Freeze your account in the app under Profile, then Security."
+              )}{" "}
+              Freezing stops all payments straight away.
             </p>
           </div>
         </div>

@@ -19,13 +19,11 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faqGroups.flatMap((group) =>
-    group.items
-      .filter((item) => !item.answer.includes("TODO"))
-      .map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
-      })),
+    group.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   ),
 };
 

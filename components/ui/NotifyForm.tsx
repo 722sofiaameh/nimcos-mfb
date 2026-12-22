@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 type NotifyFormProps = {
@@ -11,7 +12,7 @@ type NotifyFormProps = {
 };
 
 const COOLDOWN_SECONDS = 30;
-const FALLBACK_MAILTO = "mailto:hello@nimcosmfb.com?subject=Notify%20me%20at%20launch";
+const FALLBACK_MAILTO = `mailto:${site.email}?subject=Notify%20me%20at%20launch`;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NG_PHONE_RE = /^(?:0[789][01]\d{8}|(?:\+?234)[789][01]\d{8})$/;
@@ -196,8 +197,8 @@ export function NotifyForm({ endpoint = "", className }: NotifyFormProps) {
       {status === "submitted" && !error && (
         <p role="status" className="text-label font-medium text-mint">
           {endpoint.trim()
-            ? "You're on the list. We'll let you know as soon as NIMCOS launches."
-            : "Your email app should open now — send the message to join the launch list."}
+            ? "You're on the list. We'll let you know when the app is ready."
+            : "Your email app should open now. Send the message to join the launch list."}
         </p>
       )}
     </form>

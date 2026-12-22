@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { m, useMotionValueEvent, useScroll } from "motion/react";
 import type { ScreenName } from "@/lib/screens";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
@@ -27,8 +28,9 @@ const FEATURES: Feature[] = [
   {
     title: "Send money",
     headline: "See who you're paying before you pay.",
-    caption:
-      "Type an account number and confirm the recipient's name before anything leaves. Send to NIMCOS and other Nigerian banks with your 4-digit PIN.",
+    caption: site.features.interbankTransfers
+      ? "Send to any bank in Nigeria and see the receiver's name before you confirm."
+      : "Send to any NIMCOS account instantly. Transfers to other Nigerian banks are coming soon.",
     screen: "recipient",
   },
   {

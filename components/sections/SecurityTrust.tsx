@@ -1,5 +1,4 @@
 import { BellRing, Fingerprint, KeyRound, ShieldOff, Smartphone, Snowflake, type LucideIcon } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { IconTile } from "@/components/ui/IconTile";
@@ -8,6 +7,7 @@ import { ScreenImage } from "@/components/ui/ScreenImage";
 import { Parallax } from "@/components/ui/Parallax";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { RegulatorBadges } from "@/components/ui/RegulatorBadges";
 
 const securityFeatures: { icon: LucideIcon; title: string; body: string }[] = [
   { icon: Fingerprint, title: "Passcode and Face ID", body: "Your 6-digit passcode or your face opens the app." },
@@ -71,10 +71,8 @@ export function SecurityTrust() {
           </Parallax>
           <div className="relative z-10 -mt-16 rounded-card border border-paper-line bg-band-raised p-5">
             <p className="font-mono text-caption tracking-[0.16em] text-gold uppercase">Regulated</p>
-            <p className="mt-2 text-label">
-              {siteConfig.legalName} is licensed by the Central Bank of Nigeria. {siteConfig.regulatory.cbnLicence}.
-            </p>
-            <p className="mt-2 text-label text-paper-muted">{siteConfig.regulatory.ndic}.</p>
+            <h3 className="mt-2 font-display text-heading font-semibold">Licensed and insured.</h3>
+            <RegulatorBadges variant="rows" tone="light" stacked className="mt-5" />
           </div>
         </div>
       </Container>

@@ -2,6 +2,7 @@ import { createMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProductFeature } from "@/components/sections/ProductFeature";
 import { SafetyTips } from "@/components/sections/SafetyTips";
+import { OfficialChannels } from "@/components/sections/OfficialChannels";
 import { RegulatoryNotice } from "@/components/sections/RegulatoryNotice";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { ScreenImage } from "@/components/ui/ScreenImage";
@@ -66,6 +67,7 @@ export default function SecurityPage() {
 
       <SafetyTips />
       <RegulatoryNotice />
+      <OfficialChannels />
     </>
   );
 }

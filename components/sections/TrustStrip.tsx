@@ -1,9 +1,9 @@
-import { siteConfig } from "@/config/site";
+import { regulatory } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 
 const items = [
-  { label: "Regulated", text: `Licensed by the Central Bank of Nigeria. ${siteConfig.regulatory.cbnLicence}` },
-  { label: "Deposits", text: siteConfig.regulatory.ndic },
+  { label: "Regulated", text: regulatory.cbn },
+  { label: "Deposits", text: regulatory.ndic },
   { label: "Your ID", text: "Open your account with the BVN or NIN you already have." },
   { label: "Face check", text: "Every new account is matched to the face on its ID." },
 ];

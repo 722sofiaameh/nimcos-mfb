@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import { siteConfig } from "@/config/site";
+import { hasAppLinks, site } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
-import { LaunchCountdown } from "@/components/ui/LaunchCountdown";
+import { LaunchCountdown, LaunchEyebrow } from "@/components/ui/LaunchCountdown";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { ScreenImage } from "@/components/ui/ScreenImage";
 import { ClearedStamp } from "@/components/ui/ClearedStamp";
@@ -20,7 +20,7 @@ export function Hero() {
             style={delay(0)}
           >
             <span aria-hidden className="size-1.5 rounded-full bg-gold" />
-            {siteConfig.comingSoon ? "Personal banking · App coming soon" : "Personal banking · Now on your phone"}
+            <LaunchEyebrow />
           </p>
           <h1
             className="animate-lift mt-6 font-display text-[2.75rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-text sm:text-[3.75rem] lg:text-[4.25rem] xl:whitespace-nowrap"
@@ -34,6 +34,11 @@ export function Hero() {
           >
             Open a NIMCOS account on your phone with your BVN or NIN. Send money, pay bills and save towards what
             matters, all in one app you can trust.
+          </p>
+          {/* [CONFIRM] who can open accounts */}
+          <p className="animate-rise mt-4 max-w-md text-body text-muted" style={delay(180)}>
+            Open to anyone {site.minimumAge} or older with a BVN or NIN. Built with the Nigeria Immigration Service family
+            in mind.
           </p>
           <div className="animate-rise mt-9" style={delay(220)}>
             <LaunchCountdown variant="hero" />
@@ -60,7 +65,7 @@ export function Hero() {
           </div>
 
           <ClearedStamp
-            date={siteConfig.comingSoon ? "Coming soon" : "Now live"}
+            date={hasAppLinks ? "Now live" : "Coming soon"}
             className="animate-stamp absolute bottom-[8%] left-[44%] shadow-card"
             style={delay(950)}
           />

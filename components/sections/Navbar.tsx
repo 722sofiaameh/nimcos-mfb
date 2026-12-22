@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { mainNav } from "@/lib/navigation";
+import { hasAppLinks } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { StoreButtons } from "@/components/ui/StoreButtons";
+import { StoreBadges } from "@/components/ui/StoreBadges";
 import { LaunchCountdown } from "@/components/ui/LaunchCountdown";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -73,7 +74,7 @@ export function Navbar() {
 
             <nav aria-label="Main" className="hidden lg:block">
               <ul className="flex items-center gap-8">
-                {siteConfig.nav.map((item) => (
+                {mainNav.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
@@ -124,7 +125,7 @@ export function Navbar() {
             <Container className="flex min-h-full flex-col justify-between gap-10 pt-6 pb-10">
               <nav aria-label="Mobile">
                 <ul>
-                  {siteConfig.nav.map((item, index) => (
+                  {mainNav.map((item, index) => (
                     <m.li
                       key={item.href}
                       initial={{ opacity: 0, y: 12 }}
@@ -145,9 +146,9 @@ export function Navbar() {
               </nav>
               <div>
                 <p className="mb-4 text-label text-muted">
-                  {siteConfig.comingSoon ? "The app is almost here." : "Get the NIMCOS app."}
+                  {hasAppLinks ? "Get the NIMCOS app." : "The app is coming soon."}
                 </p>
-                <StoreButtons />
+                {hasAppLinks ? <StoreBadges /> : <ButtonLink href="/#download">Notify me at launch</ButtonLink>}
               </div>
             </Container>
           </m.div>

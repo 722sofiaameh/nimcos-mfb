@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { siteConfig } from "@/config/site";
+import { footerNav } from "@/lib/navigation";
+import { hasAppLinks, regulatory, site } from "@/lib/site";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { MrzLine } from "@/components/ui/MrzLine";
-import { StoreButtons } from "@/components/ui/StoreButtons";
+import { RegulatorBadges } from "@/components/ui/RegulatorBadges";
+import { StoreBadges } from "@/components/ui/StoreBadges";
 
 async function CopyrightYear() {
   "use cache";
@@ -22,13 +25,19 @@ export function Footer() {
               <Logo tone="light" />
             </Link>
             <p className="mt-5 max-w-xs text-body text-paper-muted">
-              Personal banking on your phone. {siteConfig.tagline}
+              Personal banking on your phone. {site.tagline}
             </p>
-            <StoreButtons tone="light" className="mt-8" />
+            {hasAppLinks ? (
+              <StoreBadges className="mt-8" />
+            ) : (
+              <ButtonLink href="/#download" variant="textLight" arrow className="mt-8">
+                Tell me when the app is ready
+              </ButtonLink>
+            )}
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3">
-            {siteConfig.footerNav.map((group) => (
+            {footerNav.map((group) => (
               <div key={group.title}>
                 <h2 className="font-mono text-caption tracking-[0.16em] text-gold uppercase">{group.title}</h2>
                 <ul className="mt-5 space-y-3">
@@ -45,13 +54,11 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-16 space-y-3 border-t border-paper-line pt-8 text-caption text-paper-muted">
+        <RegulatorBadges variant="inline" tone="light" className="mt-16 border-t border-paper-line pt-8" />
+        <div className="mt-6 space-y-3 text-caption text-paper-muted">
+          <p className="max-w-3xl">{regulatory.statement}</p>
           <p>
-            {siteConfig.legalName} is licensed by the Central Bank of Nigeria ({siteConfig.regulatory.cbnLicence}).{" "}
-            {siteConfig.regulatory.ndic}.
-          </p>
-          <p>
-            © <CopyrightYear /> {siteConfig.legalName}. {siteConfig.regulatory.rcNumber}.
+            © <CopyrightYear /> {site.legalName}.
           </p>
         </div>
 

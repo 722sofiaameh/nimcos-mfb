@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { RegulatoryNotice } from "@/components/sections/RegulatoryNotice";
 import { DownloadCta } from "@/components/sections/DownloadCta";
@@ -41,10 +42,17 @@ export default function AboutPage() {
       <section className="py-20 lg:py-28">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
           <Reveal>
-            <SectionHeading eyebrow="Our story" title="Where we come from." />
+            <SectionHeading eyebrow="Our office" title="Where to find us." />
             <div className="mt-6 space-y-4 text-[1.0625rem] leading-[1.7] text-muted">
-              <p>TODO: the founding story of NIMCOS Microfinance Bank, who it was set up to serve, and when.</p>
-              <p>TODO: head office location, branches and the people behind the bank.</p>
+              <p>Our head office is at {site.headOffice}.</p>
+              {site.officeHours && <p>Open {site.officeHours}.</p>}
+              {site.mapUrl && (
+                <p>
+                  <a href={site.mapUrl} className="font-semibold text-primary-text underline underline-offset-2">
+                    Open in Google Maps
+                  </a>
+                </p>
+              )}
             </div>
           </Reveal>
           <Reveal delay={0.1} className="rounded-[1.75rem] bg-surface p-8 sm:p-10">

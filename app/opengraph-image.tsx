@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/config/site";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { site } from "@/lib/site";
 
-export const alt = `${siteConfig.name}: ${siteConfig.tagline}`;
+export const alt = `${site.brandName}: ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const shield = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), "public/logos/nimcos-mark.svg")).toString("base64")}`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -20,29 +24,15 @@ export default function OpengraphImage() {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-        <div
-          style={{
-            width: 72,
-            height: 72,
-            borderRadius: 18,
-            background: "#0A5C36",
-            border: "2px solid #C9A227",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 40,
-            fontWeight: 800,
-          }}
-        >
-          N
-        </div>
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <img src={shield} width={91} height={112} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 34, fontWeight: 800 }}>NIMCOS</div>
           <div style={{ fontSize: 16, letterSpacing: 4, color: "rgba(246,243,234,0.68)" }}>MICROFINANCE BANK</div>
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 110, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>{siteConfig.tagline}</div>
+        <div style={{ fontSize: 110, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>{site.tagline}</div>
         <div style={{ marginTop: 28, fontSize: 32, color: "rgba(246,243,234,0.68)" }}>
           Personal banking on your phone.
         </div>
