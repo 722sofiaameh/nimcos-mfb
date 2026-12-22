@@ -14,8 +14,8 @@ export function DownloadCta() {
   return (
     <section id="download" className="scroll-mt-24 pb-20 lg:pb-28">
       <Container>
-        <div className="relative isolate grid overflow-hidden rounded-[28px] bg-primary text-paper lg:grid-cols-[1.2fr_1fr]">
-          <GuillocheRings className="absolute -top-1/3 -right-1/4 -z-10 w-[900px] text-paper-line" />
+        <div className="relative isolate grid overflow-hidden rounded-[1.75rem] bg-primary text-paper lg:grid-cols-[1.2fr_1fr]">
+          <GuillocheRings className="absolute -top-1/3 -right-1/4 -z-10 w-[56.25rem] text-paper-line" />
           <div className="px-6 pt-12 pb-8 sm:px-12 lg:py-20">
             <MrzLine parts={["NIMCOS", "Download"]} className="text-paper-muted" />
             <h2 className="mt-5 max-w-md font-display text-[2.25rem] leading-[1.05] font-extrabold tracking-[-0.04em] text-balance sm:text-[3rem]">
@@ -31,9 +31,9 @@ export function DownloadCta() {
             <LaunchCountdown variant="section" surface="dark" className="mt-8" />
             <NotifyForm endpoint={notifyEndpoint} className="mt-7" />
           </div>
-          <Reveal className="mx-auto mt-6 h-[320px] w-[250px] sm:h-[380px] lg:mt-0 lg:h-[440px] lg:self-end">
-            <PhoneFrame className="w-[250px]">
-              <ScreenImage screen="sent" sizes="250px" />
+          <Reveal className="mx-auto mt-6 h-[20rem] w-[15.625rem] sm:h-[23.75rem] lg:mt-0 lg:h-[27.5rem] lg:self-end">
+            <PhoneFrame className="w-[15.625rem]">
+              <ScreenImage screen="sent" sizes="(min-width: 1600px) 15.625vw, 250px" />
             </PhoneFrame>
           </Reveal>
         </div>

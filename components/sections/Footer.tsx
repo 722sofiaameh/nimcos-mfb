@@ -18,7 +18,7 @@ export function Footer() {
       <Container className="pt-16 pb-10 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
-            <Link href="/" className="inline-block rounded-[10px]">
+            <Link href="/" className="inline-block rounded-[0.625rem]">
               <Logo tone="light" />
             </Link>
             <p className="mt-5 max-w-xs text-body text-paper-muted">

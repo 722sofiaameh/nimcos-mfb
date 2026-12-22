@@ -63,10 +63,10 @@ export function SecurityTrust() {
           </ButtonLink>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[340px]">
+        <div className="relative mx-auto w-full max-w-[21.25rem]">
           <Parallax distance={40}>
-            <PhoneFrame className="mx-auto w-[min(72vw,290px)] ring-1 ring-paper-line">
-              <ScreenImage screen="security" sizes="(min-width: 1024px) 290px, 72vw" />
+            <PhoneFrame className="mx-auto w-[min(72vw,18.125rem)] ring-1 ring-paper-line">
+              <ScreenImage screen="security" sizes="(min-width: 1600px) 18.125vw, (min-width: 1024px) 290px, 72vw" />
             </PhoneFrame>
           </Parallax>
           <div className="relative z-10 -mt-16 rounded-card border border-paper-line bg-band-raised p-5">

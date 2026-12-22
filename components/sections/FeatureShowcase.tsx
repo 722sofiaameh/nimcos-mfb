@@ -49,7 +49,7 @@ const FEATURES: Feature[] = [
 
 const formatStep = (index: number) => String(index + 1).padStart(2, "0");
 const LAST = formatStep(FEATURES.length - 1);
-const phoneSizes = "(min-width: 1024px) 320px, 240px";
+const phoneSizes = "(min-width: 1600px) 20vw, (min-width: 1024px) 320px, 240px";
 
 function FeatureText({ feature }: { feature: Feature }) {
   return (
@@ -85,7 +85,7 @@ function StackedFeatures() {
                 <div className="mt-3">
                   <FeatureText feature={feature} />
                 </div>
-                <PhoneFrame className="relative mx-auto mt-8 w-[min(64vw,240px)]">
+                <PhoneFrame className="relative mx-auto mt-8 w-[min(64vw,15rem)]">
                   <ScreenImage screen={feature.screen} sizes={phoneSizes} />
                 </PhoneFrame>
               </Reveal>
@@ -120,14 +120,14 @@ function StickyShowcase() {
 
   return (
     <div ref={sectionRef} className="relative hidden lg:block" style={{ height: `${FEATURES.length * 100}vh` }}>
-      <div className="sticky top-0 grid h-screen grid-cols-[1fr_1fr] items-center gap-[6vw] overflow-visible px-[max(6vw,24px)] py-[10vh]">
+      <div className="sticky top-0 grid h-screen grid-cols-[1fr_1fr] items-center gap-[6vw] overflow-visible px-(--page-gutter) py-[10vh]">
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <m.p
             key={activeIndex}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-[14%] right-[4vw] font-display text-[clamp(180px,26vw,320px)] leading-[0.82] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(246,243,234,0.35)]"
+            className="absolute top-[14%] right-[calc(var(--page-gutter)-2vw)] font-display text-[clamp(11.25rem,26vw,20rem)] leading-[0.82] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(246,243,234,0.35)]"
           >
             {formatStep(activeIndex)}
           </m.p>
@@ -135,8 +135,8 @@ function StickyShowcase() {
 
         {/* Real phone screenshot, crossfading as you scroll */}
         <div className="relative z-[1] flex justify-center">
-          <div aria-hidden className="absolute inset-x-[12%] top-[8%] bottom-[8%] rounded-[32px] bg-band-raised" />
-          <PhoneFrame className="relative w-[min(320px,36vh)]">
+          <div aria-hidden className="absolute inset-x-[12%] top-[8%] mx-auto max-w-[28rem] bottom-[8%] rounded-[2rem] bg-band-raised" />
+          <PhoneFrame className="relative w-[min(20rem,36vh)]">
             {FEATURES.map((feature, index) => (
               <div
                 key={feature.screen}
@@ -157,7 +157,7 @@ function StickyShowcase() {
         </div>
 
         {/* Editorial panel: heading plus the active feature's copy */}
-        <div className="relative z-[1] flex min-h-[320px] max-w-[560px] flex-col justify-center">
+        <div className="relative z-[1] flex min-h-[20rem] max-w-[35rem] flex-col justify-center">
           <p className="font-mono text-caption tracking-[0.24em] text-paper/65 uppercase">
             In the app · {formatStep(activeIndex)} / {LAST}
           </p>
@@ -190,7 +190,7 @@ function StickyShowcase() {
           </m.div>
         </div>
 
-        <p className="absolute right-[max(6vw,24px)] bottom-[34px] z-[1] font-mono text-[9px] tracking-[0.2em] text-paper/60">
+        <p className="absolute right-(--page-gutter) bottom-[2.125rem] z-[1] font-mono text-[0.5625rem] tracking-[0.2em] text-paper/60">
           SCROLL TO CHANGE FEATURE <span className="ml-2 text-gold">↓</span>
         </p>
       </div>

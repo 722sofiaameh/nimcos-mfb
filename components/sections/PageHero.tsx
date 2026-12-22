@@ -14,7 +14,7 @@ type PageHeroProps = {
 export function PageHero({ eyebrow, title, description, visual }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-line pt-32 pb-16 lg:pt-40 lg:pb-24">
-      <GuillocheRings className="absolute -top-1/2 -right-1/3 w-[900px] text-line lg:-right-1/4" />
+      <GuillocheRings className="absolute -top-1/2 -right-1/3 w-[56.25rem] text-line lg:-right-1/4" />
       <Container
         className={cn(
           "relative",

@@ -167,10 +167,10 @@ function UnitTile({
   return (
     <div
       className={cn(
-        "relative flex flex-col items-center justify-center overflow-hidden rounded-[14px] border px-2.5 py-3.5 sm:px-4 sm:py-4",
+        "relative flex flex-col items-center justify-center overflow-hidden rounded-[0.875rem] border px-2.5 py-3.5 sm:px-4 sm:py-4",
         isDark
           ? "border-gold/35 bg-night text-gold shadow-[inset_0_1px_0_rgba(201,162,39,0.18)]"
-          : "border-gold/50 bg-paper text-ink shadow-[0_1px_2px_rgba(18,26,22,0.04),0_6px_18px_rgba(18,26,22,0.06),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-gold/35 dark:bg-night dark:text-gold dark:shadow-[inset_0_1px_0_rgba(201,162,39,0.18)]",
+          : "border-gold/50 bg-paper text-ink shadow-[0_1px_2px_rgba(18,26,22,0.04),0_0.375rem_1.125rem_rgba(18,26,22,0.06),inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-gold/35 dark:bg-night dark:text-gold dark:shadow-[inset_0_1px_0_rgba(201,162,39,0.18)]",
       )}
     >
       {/* Subtle passport data-page top hairline accent */}
@@ -235,7 +235,7 @@ function BarCountdown({
       aria-label="App launch announcement"
       className="relative flex h-10 w-full items-center border-b border-gold/20 bg-night text-paper"
     >
-      <div className="mx-auto flex w-full max-w-[1446px] items-center justify-between gap-3 px-4 sm:px-10 lg:px-14">
+      <div className="mx-auto flex w-full max-w-[90.375rem] items-center justify-between gap-3 px-4 sm:px-10 lg:px-14">
         <div className="flex min-w-0 flex-1 items-center justify-center gap-x-3 overflow-hidden text-[0.8125rem] whitespace-nowrap">
           {config.launchDateLabel && (
             <span className="sr-only">App launches on {config.launchDateLabel}</span>

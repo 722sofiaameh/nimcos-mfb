@@ -22,8 +22,8 @@ export function ThemeToggle() {
       aria-label="Toggle light and dark mode"
       className="grid size-10 place-items-center rounded-full bg-surface text-text transition-colors hover:bg-line"
     >
-      <Sun className="hidden size-[18px] dark:block" strokeWidth={1.75} aria-hidden />
-      <Moon className="block size-[18px] dark:hidden" strokeWidth={1.75} aria-hidden />
+      <Sun className="hidden size-[1.125rem] dark:block" strokeWidth={1.75} aria-hidden />
+      <Moon className="block size-[1.125rem] dark:hidden" strokeWidth={1.75} aria-hidden />
     </button>
   );
 }

@@ -43,7 +43,7 @@ export default function FaqPage() {
       />
 
       <section className="py-16 lg:py-24">
-        <Container className="grid gap-12 lg:grid-cols-[220px_1fr] lg:gap-20">
+        <Container className="grid gap-12 lg:grid-cols-[13.75rem_1fr] lg:gap-20">
           <nav aria-label="FAQ topics" className="lg:sticky lg:top-28 lg:self-start">
             <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
               {faqGroups.map((group) => (

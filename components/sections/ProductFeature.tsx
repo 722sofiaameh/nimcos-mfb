@@ -44,9 +44,9 @@ export function ProductFeature({ id, eyebrow, title, body, points, screen, rever
           {children}
         </Reveal>
         <Reveal delay={0.1} className="relative flex justify-center">
-          <div aria-hidden className="absolute inset-x-[10%] top-[12%] bottom-[12%] rounded-[32px] bg-surface" />
-          <PhoneFrame className="relative w-[min(68vw,280px)]">
-            <ScreenImage screen={screen} sizes="(min-width: 768px) 280px, 68vw" />
+          <div aria-hidden className="absolute inset-x-[10%] top-[12%] bottom-[12%] rounded-[2rem] bg-surface" />
+          <PhoneFrame className="relative w-[min(68vw,17.5rem)]">
+            <ScreenImage screen={screen} sizes="(min-width: 1600px) 17.5vw, (min-width: 768px) 280px, 68vw" />
           </PhoneFrame>
         </Reveal>
       </Container>

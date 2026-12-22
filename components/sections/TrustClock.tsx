@@ -8,11 +8,14 @@ const FACE_RADIUS = 86;
 
 const HOURS = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
+// Rounded so server and browser trig produce identical markup.
+const round = (value: number) => Math.round(value * 1000) / 1000;
+
 function polar(index: number, radius: number) {
   const angle = (index * 6 - 90) * (Math.PI / 180);
   return {
-    x: CENTER + Math.cos(angle) * radius,
-    y: CENTER + Math.sin(angle) * radius,
+    x: round(CENTER + Math.cos(angle) * radius),
+    y: round(CENTER + Math.sin(angle) * radius),
   };
 }
 

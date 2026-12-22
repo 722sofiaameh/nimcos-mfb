@@ -67,7 +67,7 @@ export function Navbar() {
             )}
           />
           <Container className="relative flex h-16 items-center justify-between gap-6 lg:h-20">
-            <Link href="/" className="rounded-[10px]">
+            <Link href="/" className="rounded-[0.625rem]">
               <Logo />
             </Link>
 

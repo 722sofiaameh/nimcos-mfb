@@ -21,8 +21,8 @@ export default function PersonalPage() {
         title="One account for the way you actually live."
         description="A NIMCOS savings account opens on your phone in minutes. From there you can send, pay, save and keep track of every naira."
         visual={
-          <PhoneFrame className="mx-auto w-[min(64vw,270px)] rotate-3">
-            <ScreenImage screen="transactions" sizes="(min-width: 1024px) 270px, 64vw" eager />
+          <PhoneFrame className="mx-auto w-[min(64vw,16.875rem)] rotate-3">
+            <ScreenImage screen="transactions" sizes="(min-width: 1600px) 16.875vw, (min-width: 1024px) 270px, 64vw" eager />
           </PhoneFrame>
         }
       />

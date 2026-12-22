@@ -125,7 +125,7 @@ export function NotifyForm({ endpoint = "", className }: NotifyFormProps) {
         <label htmlFor={contactId} className="sr-only">
           Nigerian phone number or email
         </label>
-        <div className="flex flex-col gap-2 rounded-[16px] border border-gold/35 bg-night/80 p-1.5 backdrop-blur-sm transition-colors focus-within:border-gold sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2 rounded-[1rem] border border-gold/35 bg-night/80 p-1.5 backdrop-blur-sm transition-colors focus-within:border-gold sm:flex-row sm:items-center">
           <input
             id={contactId}
             name="contact"
@@ -147,7 +147,7 @@ export function NotifyForm({ endpoint = "", className }: NotifyFormProps) {
             type="submit"
             disabled={disabled}
             className={cn(
-              "inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[11px] bg-paper px-5 text-label font-semibold text-ink transition-all",
+              "inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[0.6875rem] bg-paper px-5 text-label font-semibold text-ink transition-all",
               disabled ? "cursor-not-allowed opacity-60" : "hover:bg-khaki",
             )}
           >

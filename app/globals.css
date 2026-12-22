@@ -17,6 +17,9 @@
   --success-surface: rgba(10, 92, 54, 0.1);
   --bezel: #121a16;
 
+  /* Side padding for full-bleed sections; lines up with Container when wide. */
+  --page-gutter: max(6vw, 24px, calc((100vw - 90.375rem) / 2 + 3.5rem));
+
   --band: #06281c;
   --band-raised: #0d3a2a;
 
@@ -118,15 +121,21 @@
   --text-hero: 2.5rem;
   --text-hero--line-height: 3rem;
 
-  --radius-input: 12px;
-  --radius-card: 16px;
+  --radius-input: 0.75rem;
+  --radius-card: 1rem;
 
   --shadow-card: var(--card-shadow);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*
+ * Large-screen scaling: 16px up to 1600px wide, then everything sized in rem
+ * grows with the viewport. The vh limit keeps full-height sections fitting on
+ * short or ultrawide windows.
+ */
 html {
+  font-size: max(100%, min(1vw, 1.9vh));
   background: var(--bg);
   color: var(--text);
   -webkit-text-size-adjust: 100%;
@@ -262,27 +271,27 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 18vh max(8vw, 72px) 14vh;
+  padding: 18vh max(calc(var(--page-gutter) + 2vw), 72px) 14vh;
   overflow: hidden;
 }
 .manifesto-rail {
   position: absolute;
-  top: 96px;
-  left: max(6vw, 24px);
-  right: max(6vw, 24px);
+  top: 6rem;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
   z-index: 1;
   display: flex;
   justify-content: space-between;
   color: rgba(246, 243, 234, 0.68);
   font-family: var(--font-jetbrains), monospace;
-  font-size: 10px;
+  font-size: 0.625rem;
   letter-spacing: 0.28em;
 }
 .manifesto-progress {
   position: absolute;
   top: 24%;
   bottom: 14%;
-  left: max(3vw, 12px);
+  left: max(calc(var(--page-gutter) - 3vw), 12px);
   width: 2px;
   overflow: hidden;
   background: rgba(246, 243, 234, 0.18);
@@ -297,17 +306,17 @@ body {
 .manifesto-index {
   color: var(--gold);
   font-family: var(--font-jetbrains), monospace;
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.28em;
 }
 .manifesto-note {
   position: absolute;
-  right: max(6vw, 24px);
-  bottom: 34px;
+  right: var(--page-gutter);
+  bottom: 2.125rem;
   z-index: 1;
   color: rgba(246, 243, 234, 0.62);
   font-family: var(--font-jetbrains), monospace;
-  font-size: 9px;
+  font-size: 0.5625rem;
   letter-spacing: 0.2em;
 }
 .manifesto-note span {
@@ -320,7 +329,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 18vh max(8vw, 72px) 14vh;
+  padding: 18vh max(calc(var(--page-gutter) + 2vw), 72px) 14vh;
 }
 .manifesto-chapter:not(:first-of-type) {
   opacity: 0;
@@ -331,10 +340,10 @@ body {
   z-index: 1;
 }
 .manifesto h2 {
-  margin: 18px 0 16px;
+  margin: 1.125rem 0 1rem;
   max-width: 11ch;
   font-family: var(--font-sora), sans-serif;
-  font-size: clamp(42px, 6.4vw, 88px);
+  font-size: clamp(2.625rem, 6.4vw, 5.5rem);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 0.94;
@@ -343,15 +352,15 @@ body {
   max-width: 34rem;
   margin: 0;
   color: rgba(246, 243, 234, 0.74);
-  font-size: clamp(16px, 1.6vw, 20px);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
   line-height: 1.65;
 }
 .manifesto-clock {
   position: absolute;
   z-index: 0;
-  right: max(24px, 6vw);
+  right: var(--page-gutter);
   top: 50%;
-  width: min(64vh, 470px);
+  width: min(64vh, 29.375rem);
   translate: 0 -50%;
   pointer-events: none;
 }

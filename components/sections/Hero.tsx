@@ -40,13 +40,13 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-[5/6] w-full max-w-[460px]">
+        <div className="relative mx-auto aspect-[5/6] w-full max-w-[28.75rem]">
           <GuillocheRings className="absolute top-1/2 left-1/2 w-[150%] -translate-x-1/2 -translate-y-1/2 text-line" />
 
           <Parallax distance={36} className="absolute top-[14%] right-0 w-[46%]">
             <div className="animate-rise rotate-[7deg]" style={delay(380)}>
               <PhoneFrame>
-                <ScreenImage screen="goal" sizes="(min-width: 1024px) 212px, 46vw" decorative />
+                <ScreenImage screen="goal" sizes="(min-width: 1600px) 13.25vw, (min-width: 1024px) 212px, 46vw" decorative />
               </PhoneFrame>
             </div>
           </Parallax>
@@ -54,7 +54,7 @@ export function Hero() {
           <div className="animate-rise absolute top-0 left-[6%] w-[56%]" style={delay(200)}>
             <div className="animate-float" style={delay(1200)}>
               <PhoneFrame>
-                <ScreenImage screen="home" sizes="(min-width: 1024px) 258px, 56vw" eager />
+                <ScreenImage screen="home" sizes="(min-width: 1600px) 16.125vw, (min-width: 1024px) 258px, 56vw" eager />
               </PhoneFrame>
             </div>
           </div>

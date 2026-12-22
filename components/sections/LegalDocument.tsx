@@ -15,7 +15,7 @@ type LegalDocumentProps = {
 export function LegalDocument({ title, intro, lastUpdated, sections }: LegalDocumentProps) {
   return (
     <article className="pt-32 pb-20 lg:pt-40 lg:pb-28">
-      <Container className="grid gap-12 lg:grid-cols-[240px_1fr] lg:gap-20">
+      <Container className="grid gap-12 lg:grid-cols-[15rem_1fr] lg:gap-20">
         <header className="lg:col-span-2">
           <p className="font-mono text-caption tracking-[0.16em] text-gold-text uppercase">Legal</p>
           <h1 className="mt-4 font-display text-[2.25rem] leading-[1.1] font-bold tracking-[-0.03em] text-text sm:text-[3rem]">

@@ -47,7 +47,7 @@ export default function AboutPage() {
               <p>TODO: head office location, branches and the people behind the bank.</p>
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="rounded-[28px] bg-surface p-8 sm:p-10">
+          <Reveal delay={0.1} className="rounded-[1.75rem] bg-surface p-8 sm:p-10">
             <ClearedStamp date="Approved" />
             <h2 className="mt-8 font-display text-title font-bold tracking-[-0.02em] text-text">
               Why &ldquo;Cleared for more&rdquo;?

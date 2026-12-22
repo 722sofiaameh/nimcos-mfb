@@ -36,9 +36,9 @@ export function HowItWorks() {
           {steps.map((step, index) => (
             <li key={step.title}>
               <Reveal delay={index * 0.12} className="group">
-                <div className="relative flex h-[300px] items-start justify-center overflow-hidden rounded-card bg-surface px-10 pt-10 sm:h-[340px]">
-                  <PhoneFrame className="w-[220px] shrink-0 transition-transform duration-500 ease-out-soft group-hover:-translate-y-2">
-                    <ScreenImage screen={step.screen} sizes="220px" />
+                <div className="relative flex h-[18.75rem] items-start justify-center overflow-hidden rounded-card bg-surface px-10 pt-10 sm:h-[21.25rem]">
+                  <PhoneFrame className="w-[13.75rem] shrink-0 transition-transform duration-500 ease-out-soft group-hover:-translate-y-2">
+                    <ScreenImage screen={step.screen} sizes="(min-width: 1600px) 13.75vw, 220px" />
                   </PhoneFrame>
                 </div>
                 <p className="mt-6 font-mono text-caption tracking-[0.16em] text-gold-text uppercase">

@@ -21,8 +21,8 @@ export default function SecurityPage() {
         title="Built so your money stays yours."
         description="Every account is matched to its owner's face. Every payment needs your PIN. Every new phone has to prove itself first."
         visual={
-          <PhoneFrame className="mx-auto w-[min(64vw,270px)] -rotate-[3deg]">
-            <ScreenImage screen="security" sizes="(min-width: 1024px) 270px, 64vw" eager />
+          <PhoneFrame className="mx-auto w-[min(64vw,16.875rem)] -rotate-[3deg]">
+            <ScreenImage screen="security" sizes="(min-width: 1600px) 16.875vw, (min-width: 1024px) 270px, 64vw" eager />
           </PhoneFrame>
         }
       />
