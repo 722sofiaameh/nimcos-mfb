@@ -19,13 +19,14 @@ const regulators = [
   },
 ];
 
-/** The logos are full colour, so they sit on a white chip with breathing room. */
+/** The logos are full colour, so they sit on a white chip with clear space of half the logo height. */
 function LogoChip({ src, name, size }: { src: string; name: string; size: "sm" | "md" }) {
   return (
     <span
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-input bg-[#fff]",
-        size === "sm" ? "px-3 py-2" : "px-4 py-2.5",
+        // Padding equals half the logo height: 18px (h-9) and 24px (h-12).
+        size === "sm" ? "p-[1.125rem]" : "p-6",
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
