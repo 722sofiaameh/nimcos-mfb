@@ -2,10 +2,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const root = ".next/server/app";
+// Local builds write pages to server/app. Builds with an adapter, as on Vercel, write them to
+// server/route-cache, so search the whole folder.
+const root = ".next/server";
 const rendered = readdirSync(root, { recursive: true }).filter((file) => /\.(html|rsc|body|meta)$/.test(file));
 
-if (!rendered.some((file) => file.endsWith(".html"))) {
+if (!rendered.some((file) => file.endsWith("index.html"))) {
   console.error(`No rendered HTML found in ${root}. Run this after next build.`);
   process.exit(1);
 }
