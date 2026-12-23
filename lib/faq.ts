@@ -1,5 +1,5 @@
 import { launch } from "@/lib/launch";
-import { formatNaira, hasAppLinks, officeShort, savingsInterestText, site } from "@/lib/site";
+import { formatNaira, hasAppLinks, officeShort, savingsInterestText, site, stampDuty } from "@/lib/site";
 
 export type Faq = {
   question: string;
@@ -92,7 +92,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How much does a transfer cost?",
         answer:
-          "Transfers between NIMCOS accounts are free. For other banks, see our fees page. Government stamp duty of ₦50 applies to transfers of ₦10,000 or more.",
+          `Transfers between NIMCOS accounts are free. For other banks, see our fees page. Government stamp duty of ${formatNaira(stampDuty.amount)} applies to transfers of ${formatNaira(stampDuty.from)} or more.`,
         link: { href: "/fees", label: "Fees and charges" },
         featured: true,
       },

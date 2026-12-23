@@ -84,7 +84,8 @@ export default function PersonalPage() {
         title="Proof of payment when you need it."
         body="Share a receipt as an image straight from the app. It masks account numbers and never shows your balance. Need a statement? Pick the dates and we'll email you a PDF."
         points={["Every transaction searchable by name or reference", "Filter by money in, money out or failed"]}
-        screen="receipt"
+        // The transfer receipt shows a payment to another bank, so it waits for the flag.
+        screen={interbankTransfers ? "receipt" : "electricity-token"}
       />
 
       <ProductFeature

@@ -1,5 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
-import { feeSchedule, formatDate, site } from "@/lib/site";
+import { commitments, feeSchedule, formatDate, site } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { RegulatorBadges } from "@/components/ui/RegulatorBadges";
@@ -49,7 +49,7 @@ export default function FeesPage() {
               </tbody>
             </table>
             <p className="mt-6 text-body text-muted">
-              We&rsquo;ll tell you about any change to our fees at least 30 days before it applies.
+              We&rsquo;ll tell you about any change to our fees at least {commitments.changeNotice} before it applies.
             </p>
             <RegulatorBadges variant="inline" className="mt-12" />
           </div>

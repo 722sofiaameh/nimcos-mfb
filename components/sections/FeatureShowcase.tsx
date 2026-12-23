@@ -17,6 +17,8 @@ type Feature = {
   screen: ScreenName;
 };
 
+const comingSoon = (title: string, live: boolean) => (live ? title : `${title} · Coming soon`);
+
 const FEATURES: Feature[] = [
   {
     title: "Open an account",
@@ -34,14 +36,14 @@ const FEATURES: Feature[] = [
     screen: "recipient",
   },
   {
-    title: "Pay bills",
+    title: comingSoon("Pay bills", site.features.bills),
     headline: "Airtime, data, light and TV. Sorted.",
     caption:
       "Top up MTN, Airtel, Glo and 9mobile, pay prepaid or postpaid electricity and renew your TV plan. Your meter token appears ready to copy.",
     screen: "electricity-token",
   },
   {
-    title: "Save",
+    title: comingSoon("Save", site.features.savingsGoals),
     headline: "Put money aside for what's next.",
     caption:
       "School fees, rent, or a new goal. Set a target and date, and let auto-save move money daily, weekly or monthly while you watch it grow.",

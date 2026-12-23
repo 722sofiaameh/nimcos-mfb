@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { createMetadata } from "@/lib/metadata";
-import { cbnConsumerProtection, site } from "@/lib/site";
+import { cbnConsumerProtection, commitments, site } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { EmailLink, PhoneLink } from "@/components/ui/ContactLinks";
 import { Container } from "@/components/ui/Container";
@@ -30,17 +30,17 @@ const steps: { title: string; body: ReactNode }[] = [
   {
     title: "Get a reference.",
     // [CONFIRM] 24-hour acknowledgement
-    body: "We acknowledge every complaint within 24 hours and give you a reference number to track it.",
+    body: `We acknowledge every complaint within ${commitments.complaintAcknowledged} and give you a reference number to track it.`,
   },
   {
     title: "We resolve it.",
-    body: "We aim to resolve complaints within 2 weeks and will keep you updated until it's closed.",
+    body: `We aim to resolve complaints within ${commitments.complaintResolved} and will keep you updated until it's closed.`,
   },
   {
     title: "If you're not satisfied.",
     body: (
       <>
-        If we haven&rsquo;t resolved your complaint within 2 weeks, or you&rsquo;re unhappy with our answer, you can
+        If we haven&rsquo;t resolved your complaint within {commitments.complaintResolved}, or you&rsquo;re unhappy with our answer, you can
         escalate it to the Central Bank of Nigeria&rsquo;s Consumer Protection Department: email{" "}
         <EmailLink email={cbnConsumerProtection.email} />, or write to {cbnConsumerProtection.address}. Please include
         your complaint reference.

@@ -19,12 +19,17 @@ const regulators = [
   },
 ];
 
-/** The logos are full colour, so they sit on a white chip padded by half the logo height. */
+/** The logos are full colour, so they sit on a white chip with breathing room. */
 function LogoChip({ src, name, size }: { src: string; name: string; size: "sm" | "md" }) {
   return (
-    <span className={cn("inline-flex shrink-0 rounded-input bg-[#fff]", size === "sm" ? "p-3.5" : "p-5")}>
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-input bg-[#fff]",
+        size === "sm" ? "px-3 py-2" : "px-4 py-2.5",
+      )}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={`${name} logo`} className={cn("w-auto", size === "sm" ? "h-7" : "h-10")} />
+      <img src={src} alt={`${name} logo`} className={cn("w-auto", size === "sm" ? "h-9" : "h-12")} />
     </span>
   );
 }
@@ -69,7 +74,7 @@ export function RegulatorBadges({ variant, tone = "default", stacked, className 
           )}
         >
           {item.logo && (
-            <span className={cn(!stacked && "sm:w-44 sm:shrink-0")}>
+            <span className={cn(!stacked && "sm:w-52 sm:shrink-0")}>
               <LogoChip src={item.logo} name={item.name} size="md" />
             </span>
           )}

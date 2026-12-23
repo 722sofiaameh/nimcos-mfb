@@ -134,6 +134,17 @@ export const cbnConsumerProtection = {
     "the Director, Consumer Protection Department, Central Bank of Nigeria, Central Business District, Abuja",
 };
 
+/** Service promises and notice periods quoted on more than one page. */
+export const commitments = {
+  emailReply: "1 working day",
+  complaintAcknowledged: "24 hours", // [CONFIRM]
+  complaintResolved: "2 weeks",
+  changeNotice: "30 days",
+};
+
+/** Government stamp duty on transfers, in naira. */
+export const stampDuty = { amount: 50, from: 10_000 };
+
 export type Fee = { service: string; fee: string; interbank?: boolean };
 
 // [CONFIRM] every figure; the CBN Guide to Charges sets the maximums
@@ -143,7 +154,10 @@ export const feeSchedule: Fee[] = [
   { service: "Transfer to another bank: up to ₦5,000", fee: "Free", interbank: true },
   { service: "Transfer to another bank: ₦5,001 to ₦50,000", fee: "₦10", interbank: true },
   { service: "Transfer to another bank: above ₦50,000", fee: "₦50", interbank: true },
-  { service: "Stamp duty (government), transfers of ₦10,000 or more", fee: "₦50, paid by the sender" },
+  { 
+    service: `Stamp duty (government), transfers of ${formatNaira(stampDuty.from)} or more`,
+    fee: `${formatNaira(stampDuty.amount)}, paid by the sender`,
+  },
   { service: "Airtime, data, electricity, TV", fee: "Free (biller's price only)" },
   { service: "Account statement", fee: "Free" },
   ...(site.fees.smsAlert === null

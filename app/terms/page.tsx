@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
-import { formatDate, site } from "@/lib/site";
+import { commitments, formatDate, site } from "@/lib/site";
 import { LegalDocument, type LegalSection } from "@/components/sections/LegalDocument";
 
 export const metadata = createMetadata({
@@ -55,7 +55,7 @@ const sections: LegalSection[] = [
     heading: "Fees and charges",
     body: (
       <p>
-        Our fees are on the <Link href="/fees">Fees and charges</Link> page. We give at least 30 days&rsquo; notice of
+        Our fees are on the <Link href="/fees">Fees and charges</Link> page. We give at least {commitments.changeNotice}&rsquo; notice of
         any change.
       </p>
     ),
@@ -83,7 +83,7 @@ const sections: LegalSection[] = [
     heading: "Changes to these terms",
     body: (
       <p>
-        We&rsquo;ll tell you about important changes at least 30 days in advance. If you keep using our services after
+        We&rsquo;ll tell you about important changes at least {commitments.changeNotice} in advance. If you keep using our services after
         that, the new terms apply.
       </p>
     ),

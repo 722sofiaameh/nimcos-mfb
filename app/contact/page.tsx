@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { Mail, MapPin, MessageSquareWarning, Phone, type LucideIcon } from "lucide-react";
 import { createMetadata } from "@/lib/metadata";
-import { site } from "@/lib/site";
+import { commitments, site } from "@/lib/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmailLink, PhoneLink } from "@/components/ui/ContactLinks";
@@ -43,7 +43,7 @@ const cards: { icon: LucideIcon; title: string; content: ReactNode }[] = [
         <p>
           <EmailLink email={site.email} />
         </p>
-        <p>We reply within 1 working day.</p>
+        <p>We reply within {commitments.emailReply}.</p>
       </>
     ),
   },
